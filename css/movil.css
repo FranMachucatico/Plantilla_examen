@@ -1,0 +1,253 @@
+/* Variables CSS en :root: definen valores reutilizables como colores o bordes (MDN Web Docs: CSS custom properties). */
+:root {
+  --colorFondo: #f4f6f8;
+  --colorSuperficie: #ffffff;
+  --colorCabecera: #0f2942;
+  --colorPrincipal: #0b5cab;
+  --colorTexto: #1e293b;
+  --colorTextoClaro: #ffffff;
+  --colorBorde: #cbd5e1;
+  --radioBorde: 0.5rem;
+}
+
+/* Reset óptimo base: unifica márgenes, rellenos y cálculo de caja para evitar desbordes. */
+/* Pseudoelementos ::before y ::after: generan contenido o decoración antes y después del elemento (MDN Web Docs: ::before, ::after). */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  /* box-sizing: border-box incluye padding y borde dentro del ancho/alto total (MDN Web Docs: box-sizing). */
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--colorTexto);
+  background-color: var(--colorFondo);
+  /* 100dvh: altura mínima basada en el viewport dinámico en dispositivos móviles (MDN Web Docs: viewport units). */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background-color: var(--colorCabecera);
+  color: var(--colorTextoClaro);
+  /* padding-block: aplica relleno vertical según el sentido de escritura (MDN Web Docs: padding-block). */
+  padding-block: 1rem;
+  /* margin-inline: centra horizontalmente usando propiedades lógicas (MDN Web Docs: margin-inline). */
+  margin-inline: auto;
+  /* min() elige el menor valor entre porcentaje y límite máximo en rem (MDN Web Docs: min()). */
+  width: min(92%, 75rem);
+  display: flex;
+  flex-direction: column;
+  /* clamp() ajusta un valor fluido entre un mínimo y un máximo según el ancho de pantalla (MDN Web Docs: clamp()). */
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+header a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+header h1 {
+  font-size: clamp(1.5rem, 3vw + 1rem, 3rem);
+}
+
+header nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+header nav a svg,
+header a svg {
+  font-size: 1.25rem;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+main {
+  flex: 1;
+  width: min(92%, 75rem);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+main section {
+  background-color: var(--colorSuperficie);
+  /* px usado solo en bordes finos que no deben escalar. */
+  border: 1px solid var(--colorBorde);
+  border-radius: var(--radioBorde);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+main section p {
+  /* ch limita el ancho de línea a unos 65 caracteres para facilitar la lectura (MDN Web Docs: ch). */
+  max-width: 65ch;
+  line-height: 1.6;
+}
+
+main section figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+main section figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radioBorde);
+}
+
+main section article {
+  border: 1px solid var(--colorBorde);
+  border-radius: var(--radioBorde);
+  padding: 1rem;
+  background-color: var(--colorFondo);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Estilos para las tarjetas inyectadas desde js/app.js con <figure><img></figure><div><h3>...</h3><p>...</p></div>. */
+main section article figure img,
+main section article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radioBorde);
+}
+
+main section article div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+main section article ul,
+main section article ol {
+  padding-inline-start: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+main section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+main section table caption {
+  text-align: left;
+  font-weight: 700;
+  margin-block-end: 0.75rem;
+}
+
+main section table th,
+main section table td {
+  border: 1px solid var(--colorBorde);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+main section table thead th,
+main section table tfoot td {
+  background-color: var(--colorFondo);
+  font-weight: 700;
+}
+
+main section form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+main section form fieldset {
+  border: 1px solid var(--colorBorde);
+  border-radius: var(--radioBorde);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+main section form fieldset legend {
+  padding-inline: 0.4rem;
+  font-weight: 700;
+}
+
+main section form fieldset label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* Selector de atributo input[type="..."] para campos de texto y correo (MDN Web Docs: Attribute selectors). */
+main section form fieldset input[type="text"],
+main section form fieldset input[type="email"],
+main section form fieldset select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--colorBorde);
+  border-radius: var(--radioBorde);
+  font: inherit;
+}
+
+main section form fieldset button {
+  padding: 0.65rem 1.15rem;
+  border: 1px solid var(--colorPrincipal);
+  border-radius: var(--radioBorde);
+  background-color: var(--colorPrincipal);
+  color: var(--colorTextoClaro);
+  font: inherit;
+  cursor: pointer;
+}
+
+main section form fieldset button[type="reset"] {
+  background-color: var(--colorSuperficie);
+  color: var(--colorPrincipal);
+}
+
+/* Pseudoclase :focus-visible: muestra el foco del teclado sin forzarlo al pulsar con ratón (MDN Web Docs: :focus-visible). */
+:focus-visible {
+  outline: 2px solid var(--colorPrincipal);
+  outline-offset: 2px;
+}
+
+footer {
+  background-color: var(--colorCabecera);
+  color: var(--colorTextoClaro);
+  padding-block: 1rem;
+  width: min(92%, 75rem);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+footer a {
+  color: inherit;
+}
+
+/* Media query prefers-reduced-motion: reduce: anula animaciones y desplazamientos suaves si el usuario lo solicita (MDN Web Docs: prefers-reduced-motion). */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "nombreElemento": "Elemento 01",
+    "descripcionElemento": "Descripción breve del primer elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 01 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 01"
+  },
+  {
+    "nombreElemento": "Elemento 02",
+    "descripcionElemento": "Descripción breve del segundo elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 02 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 02"
+  },
+  {
+    "nombreElemento": "Elemento 03",
+    "descripcionElemento": "Descripción breve del tercer elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 03 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 03"
+  },
+  {
+    "nombreElemento": "Elemento 04",
+    "descripcionElemento": "Descripción breve del cuarto elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 04 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 04"
+  },
+  {
+    "nombreElemento": "Elemento 05",
+    "descripcionElemento": "Descripción breve del quinto elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 05 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 05"
+  },
+  {
+    "nombreElemento": "Elemento 06",
+    "descripcionElemento": "Descripción breve del sexto elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 06 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 06"
+  },
+  {
+    "nombreElemento": "Elemento 07",
+    "descripcionElemento": "Descripción breve del séptimo elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 07 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 07"
+  },
+  {
+    "nombreElemento": "Elemento 08",
+    "descripcionElemento": "Descripción breve del octavo elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 08 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 08"
+  },
+  {
+    "nombreElemento": "Elemento 09",
+    "descripcionElemento": "Descripción breve del noveno elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 09 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 09"
+  },
+  {
+    "nombreElemento": "Elemento 10",
+    "descripcionElemento": "Descripción breve del décimo elemento cargado desde el JSON.",
+    "imagenElemento": "DESCARGAR IMAGEN ELEMENTO 10 EN WEBP O JPG",
+    "textoAlternativo": "DESCRIPCIÓN ALTERNATIVA DEL ELEMENTO 10"
+  }
+]

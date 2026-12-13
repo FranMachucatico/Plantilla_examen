@@ -1,0 +1,16 @@
+/* css/desktop.css */
+header {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  flex-basis: 100%;
+  order: 3;
+}
+
+main section article {
+  flex: 1 1 18rem;
+}
