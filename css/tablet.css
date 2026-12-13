@@ -1,16 +1,7 @@
-/* css/tablet.css */
-header nav {
+.navegacionPrincipal {
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
-}
-
-main section figure {
-  flex: 1 1 20rem;
-}
-
-main section article {
-  flex: 1 1 20rem;
 }
 
 footer {

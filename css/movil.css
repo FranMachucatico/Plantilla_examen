@@ -1,137 +1,243 @@
-/* Variables CSS en :root: definen valores reutilizables como colores o bordes (MDN Web Docs: CSS custom properties). */
+/* Colores, radios y tiempos se definen una vez para mantener coherencia visual. */
 :root {
-  --colorFondo: #f4f6f8;
-  --colorSuperficie: #ffffff;
-  --colorCabecera: #0f2942;
-  --colorPrincipal: #0b5cab;
-  --colorTexto: #1e293b;
+  --colorFondo: #fff7ed;
+  --colorSuperficie: #fffdf9;
+  --colorCabecera: #7c2d12;
+  --colorPrincipal: #9a3412;
+  --colorTexto: #3f2a22;
   --colorTextoClaro: #ffffff;
-  --colorBorde: #cbd5e1;
+  --colorBorde: #e7c9ae;
   --radioBorde: 0.5rem;
+  --transicionHover: 0.2s ease-in-out;
 }
 
-/* Reset óptimo base: unifica márgenes, rellenos y cálculo de caja para evitar desbordes. */
-/* Pseudoelementos ::before y ::after: generan contenido o decoración antes y después del elemento (MDN Web Docs: ::before, ::after). */
+/* Incluye padding y bordes dentro del ancho declarado para evitar desbordamientos. */
 *,
 *::before,
 *::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  /* box-sizing: border-box incluye padding y borde dentro del ancho/alto total (MDN Web Docs: box-sizing). */
-  box-sizing: border-box;
+}
+
+html {
+  /* El movimiento suave se desactiva si el usuario prefiere menos animación. */
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  color: var(--colorTexto);
-  background-color: var(--colorFondo);
-  /* 100dvh: altura mínima basada en el viewport dinámico en dispositivos móviles (MDN Web Docs: viewport units). */
+  /* El cuerpo en columna permite que main ocupe el espacio libre entre header y footer. */
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  background-color: var(--colorFondo);
+  color: var(--colorTexto);
+  font-family: system-ui, -apple-system, sans-serif;
+  /* La tipografía crece gradualmente sin depender de saltos entre breakpoints. */
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.5;
 }
 
+a {
+  /* Los enlaces conservan sus estados normales y transicionan solo las propiedades visuales. */
+  transition:
+    color var(--transicionHover),
+    background-color var(--transicionHover),
+    text-decoration-thickness var(--transicionHover),
+    text-underline-offset var(--transicionHover);
+}
+
+/* ===== Enlace para saltar al contenido ===== */
+.enlaceSalto {
+  /* Se oculta fuera de pantalla, pero aparece al recibir foco de teclado. */
+  position: absolute;
+  z-index: 11;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radioBorde);
+  background-color: var(--colorSuperficie);
+  color: var(--colorPrincipal);
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+}
+
+.enlaceSalto:focus-visible {
+  transform: translateY(0);
+}
+
+/* ===== Cabecera ===== */
 header {
-  background-color: var(--colorCabecera);
-  color: var(--colorTextoClaro);
-  /* padding-block: aplica relleno vertical según el sentido de escritura (MDN Web Docs: padding-block). */
-  padding-block: 1rem;
-  /* margin-inline: centra horizontalmente usando propiedades lógicas (MDN Web Docs: margin-inline). */
-  margin-inline: auto;
-  /* min() elige el menor valor entre porcentaje y límite máximo en rem (MDN Web Docs: min()). */
-  width: min(92%, 75rem);
+  width: 100%;
   display: flex;
   flex-direction: column;
-  /* clamp() ajusta un valor fluido entre un mínimo y un máximo según el ancho de pantalla (MDN Web Docs: clamp()). */
+  align-items: center;
   gap: clamp(0.75rem, 2vw, 1.25rem);
+  padding-block: 1rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background-color: var(--colorCabecera);
+  color: var(--colorTextoClaro);
 }
 
 header a {
-  color: inherit;
-  text-decoration: none;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
 }
 
 header h1 {
   font-size: clamp(1.5rem, 3vw + 1rem, 3rem);
+  text-align: center;
+  transform-origin: center;
+  transition:
+    color var(--transicionHover),
+    transform var(--transicionHover);
 }
 
-header nav {
+/* ===== Navegación principal ===== */
+.navegacionPrincipal {
+  /* La navegación es hermana de header para poder permanecer visible al desplazarse. */
+  position: sticky;
+  z-index: 10;
+  inset-block-start: 0;
+  width: 100%;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  padding-block: 0.75rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background-color: var(--colorCabecera);
+  color: var(--colorTextoClaro);
 }
 
-header nav a svg,
+.navegacionPrincipal a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radioBorde);
+  color: inherit;
+  text-decoration: none;
+}
+
+.navegacionPrincipal a svg,
 header a svg {
-  font-size: 1.25rem;
   width: 1em;
   height: 1em;
   flex-shrink: 0;
+  font-size: 1.25rem;
 }
 
+/* ===== Contenido principal ===== */
 main {
-  flex: 1;
+  /* El ancho limita las líneas de lectura y mantiene márgenes adaptables. */
   width: min(92%, 75rem);
-  margin-inline: auto;
-  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: clamp(1rem, 2.5vw, 2rem);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 main section {
-  background-color: var(--colorSuperficie);
-  /* px usado solo en bordes finos que no deben escalar. */
-  border: 1px solid var(--colorBorde);
-  border-radius: var(--radioBorde);
-  padding: clamp(1rem, 2.5vw, 2rem);
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--colorBorde);
+  border-radius: var(--radioBorde);
+  background-color: var(--colorSuperficie);
+  /* Evita que el menú fijo tape el encabezado de una sección enlazada. */
+  scroll-margin-block-start: 5rem;
+}
+
+main section h2 {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+  text-align: center;
 }
 
 main section p {
-  /* ch limita el ancho de línea a unos 65 caracteres para facilitar la lectura (MDN Web Docs: ch). */
+  /* Una longitud de línea moderada facilita la lectura de párrafos largos. */
   max-width: 65ch;
   line-height: 1.6;
 }
 
+main section > p {
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== Figuras e imágenes ===== */
 main section figure {
+  width: 100%;
+  max-width: 34rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
 }
 
 main section figure img {
-  display: block;
+  /* La imagen conserva su proporción y no supera el ancho de su figura. */
   width: 100%;
+  max-width: 32rem;
   height: auto;
+  display: block;
   border-radius: var(--radioBorde);
+  transition: transform var(--transicionHover);
 }
 
+#introduccion > figure,
+#introduccion > figure img {
+  max-width: 40rem;
+}
+
+#introduccion > figure {
+  gap: 0.75rem;
+}
+
+/* ===== Artículos y listas ===== */
 main section article {
-  border: 1px solid var(--colorBorde);
-  border-radius: var(--radioBorde);
-  padding: 1rem;
-  background-color: var(--colorFondo);
+  /* El ancho completo evita que el centrado de la sección encoja las tarjetas. */
+  width: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid var(--colorBorde);
+  border-radius: var(--radioBorde);
+  background-color: var(--colorFondo);
+  transition:
+    background-color var(--transicionHover),
+    border-color var(--transicionHover);
 }
 
-/* Estilos para las tarjetas inyectadas desde js/app.js con <figure><img></figure><div><h3>...</h3><p>...</p></div>. */
-main section article figure img,
-main section article img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radioBorde);
+main section article h3 {
+  font-size: clamp(1.15rem, 1.05rem + 0.55vw, 1.5rem);
+}
+
+main section article h4 {
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+}
+
+main section article small {
+  font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem);
 }
 
 main section article div {
+  width: 100%;
+  max-width: 65ch;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -139,49 +245,104 @@ main section article div {
 
 main section article ul,
 main section article ol {
-  padding-inline-start: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  padding-inline-start: 1.5rem;
 }
 
+/* ===== Catálogo dinámico ===== */
+#contenedorServicios {
+  /* Las tarjetas pasan a nuevas filas cuando no caben en el ancho disponible. */
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+#contenedorServicios > article {
+  flex: 1 1 15rem;
+  max-width: 18rem;
+  justify-content: flex-start;
+}
+
+#contenedorServicios > article > figure {
+  flex: 0 0 auto;
+}
+
+#contenedorServicios > article figure {
+  width: 100%;
+  max-width: none;
+}
+
+#contenedorServicios > article img {
+  width: 100%;
+  /* Uniforma la altura de las miniaturas sin deformar la imagen. */
+  height: 10rem;
+  object-fit: cover;
+}
+
+/* ===== Tabla comparativa ===== */
 main section table {
   width: 100%;
   border-collapse: collapse;
 }
 
+.contenedorTabla {
+  /* El desplazamiento horizontal queda limitado al contenedor de la tabla. */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.contenedorTabla table {
+  width: 100%;
+  table-layout: auto;
+}
+
 main section table caption {
-  text-align: left;
-  font-weight: 700;
   margin-block-end: 0.75rem;
+  font-weight: 700;
+  text-align: left;
 }
 
 main section table th,
 main section table td {
+  padding: clamp(0.35rem, 1.2vw, 0.65rem);
   border: 1px solid var(--colorBorde);
-  padding: 0.65rem 0.85rem;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 main section table thead th,
+main section table tfoot th,
 main section table tfoot td {
   background-color: var(--colorFondo);
   font-weight: 700;
 }
 
+/* ===== Formulario ===== */
 main section form {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
 main section form fieldset {
-  border: 1px solid var(--colorBorde);
-  border-radius: var(--radioBorde);
-  padding: 1rem;
+  /* Flexbox mantiene etiquetas y controles apilados en la vista móvil. */
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--colorBorde);
+  border-radius: var(--radioBorde);
+}
+
+main section form fieldset fieldset {
+  padding: 0.75rem;
 }
 
 main section form fieldset legend {
@@ -193,9 +354,16 @@ main section form fieldset label {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  transition: color var(--transicionHover);
 }
 
-/* Selector de atributo input[type="..."] para campos de texto y correo (MDN Web Docs: Attribute selectors). */
+main section form fieldset label.opcionFormulario {
+  /* Las opciones de radio y checkbox se muestran junto a su texto. */
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 main section form fieldset input[type="text"],
 main section form fieldset input[type="email"],
 main section form fieldset select {
@@ -203,6 +371,11 @@ main section form fieldset select {
   border: 1px solid var(--colorBorde);
   border-radius: var(--radioBorde);
   font: inherit;
+}
+
+main section form input,
+main section form select {
+  transition: border-color var(--transicionHover);
 }
 
 main section form fieldset button {
@@ -213,6 +386,7 @@ main section form fieldset button {
   color: var(--colorTextoClaro);
   font: inherit;
   cursor: pointer;
+  transition: filter var(--transicionHover);
 }
 
 main section form fieldset button[type="reset"] {
@@ -220,34 +394,134 @@ main section form fieldset button[type="reset"] {
   color: var(--colorPrincipal);
 }
 
-/* Pseudoclase :focus-visible: muestra el foco del teclado sin forzarlo al pulsar con ratón (MDN Web Docs: :focus-visible). */
+/* ===== Foco de teclado ===== */
 :focus-visible {
+  /* Indicador visible al navegar con teclado, sin añadirlo a cada clic de ratón. */
   outline: 2px solid var(--colorPrincipal);
   outline-offset: 2px;
 }
 
+header a:focus-visible,
+.navegacionPrincipal a:focus-visible,
+footer a:focus-visible {
+  outline-color: var(--colorSuperficie);
+}
+
+main section form :focus-visible {
+  /* Permite que el foco se dibuje por encima del aviso temporal. */
+  position: relative;
+  z-index: 21;
+}
+
+/* ===== Aviso temporal del formulario ===== */
+.mensajeTemporal {
+  /* El aviso se superpone sin desplazar contenido ni interceptar clics. */
+  position: fixed;
+  z-index: 20;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: min(90%, 40rem);
+  max-width: none;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--colorBorde);
+  border-radius: var(--radioBorde);
+  background-color: var(--colorSuperficie);
+  box-shadow: 0 0.5rem 1.5rem rgba(63, 42, 34, 0.2);
+  color: var(--colorTexto);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, calc(-50% - 0.5rem));
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mensajeTemporalVisible {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* ===== Pie de página ===== */
 footer {
-  background-color: var(--colorCabecera);
-  color: var(--colorTextoClaro);
-  padding-block: 1rem;
-  width: min(92%, 75rem);
-  margin-inline: auto;
+  width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
+  padding-block: 1rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background-color: var(--colorCabecera);
+  color: var(--colorTextoClaro);
 }
 
 footer a {
   color: inherit;
 }
 
-/* Media query prefers-reduced-motion: reduce: anula animaciones y desplazamientos suaves si el usuario lo solicita (MDN Web Docs: prefers-reduced-motion). */
-@media (prefers-reduced-motion: reduce) {
+/* ===== Estados hover con puntero ===== */
+@media (any-hover: hover) {
+  /* Evita estados hover pegados en dispositivos táctiles sin puntero preciso. */
+  a:hover {
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.2em;
+  }
 
+  header a:hover,
+  footer a:hover {
+    color: #ffedd5;
+  }
+
+  header h1:hover {
+    transform: scale(1.05);
+    color: #fed7aa;
+  }
+
+  .navegacionPrincipal a:hover {
+    background-color: var(--colorPrincipal);
+    color: var(--colorTextoClaro);
+    text-decoration: none;
+  }
+
+  #introduccion > figure img:hover,
+  #contenedorServicios > article:hover img {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.05);
+  }
+
+  main section article:hover {
+    border-color: #c99169;
+    background-color: #fff0dd;
+  }
+
+  main section form fieldset button:hover {
+    filter: brightness(0.92);
+  }
+
+  main section form fieldset label:hover {
+    color: var(--colorPrincipal);
+  }
+
+  main section form input:hover,
+  main section form select:hover {
+    border-color: var(--colorPrincipal);
+  }
+}
+
+/* ===== Movimiento reducido ===== */
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    transition: none !important;
+  }
+
+  html {
     scroll-behavior: auto;
-    transition: none;
+  }
+
+  header h1:hover {
+    transform: none;
   }
 }

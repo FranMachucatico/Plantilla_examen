@@ -2,82 +2,100 @@
 <html lang="es">
 
 <head>
+  <!-- UTF-8 admite caracteres del español; viewport adapta el ancho al dispositivo móvil. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Plantilla web para examen de ASIR con Flexbox, diseño intrínseco y carga de datos JSON.">
   <title>Plantilla ASIR — Flexbox</title>
+  <!-- La hoja móvil define la base; las otras solo se cargan desde sus anchos mínimos. -->
   <link rel="stylesheet" href="css/movil.css">
   <link rel="stylesheet" href="css/tablet.css" media="(min-width: 48rem)">
   <link rel="stylesheet" href="css/desktop.css" media="(min-width: 64rem)">
 </head>
 
 <body>
-  <header>
+  <!-- Primer enlace de la página: permite saltar la navegación usando teclado o lector de pantalla. -->
+  <a class="enlaceSalto" href="#contenidoPrincipal">Saltar al contenido principal</a>
+
+  <header id="inicio">
     <a href="#inicio">
-      <!-- Elemento svg: contenedor vectorial escalable (MDN Web Docs: svg). -->
+      <!-- El símbolo se reutiliza desde el sprite SVG; el texto visible da nombre al enlace. -->
       <svg width="24" height="24" aria-hidden="true">
-        <!-- Elemento use: reutiliza un símbolo definido en un archivo SVG externo (MDN Web Docs: SVG use). -->
         <use href="svg/icons.svg#iconoBrujula"></use>
       </svg>
       <span>Plantilla ASIR</span>
     </a>
 
     <h1>Guía y Catálogo con Flexbox</h1>
-
-    <nav aria-label="Navegación principal">
-      <a href="#introduccion">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="svg/icons.svg#iconoMapa"></use>
-        </svg>
-        <span>Introducción</span>
-      </a>
-      <a href="#lugares">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="svg/icons.svg#iconoRuta"></use>
-        </svg>
-        <span>Lugares</span>
-      </a>
-      <a href="#comparativa">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="svg/icons.svg#iconoTabla"></use>
-        </svg>
-        <span>Comparativa</span>
-      </a>
-      <a href="#catalogoJson">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="svg/icons.svg#iconoServicios"></use>
-        </svg>
-        <span>Servicios</span>
-      </a>
-      <a href="#formulario">
-        <svg width="24" height="24" aria-hidden="true">
-          <use href="svg/icons.svg#iconoContacto"></use>
-        </svg>
-        <span>Contacto</span>
-      </a>
-    </nav>
   </header>
 
-  <main id="inicio">
+  <!-- El nombre accesible distingue esta navegación de otros posibles menús. -->
+  <nav class="navegacionPrincipal" aria-label="Navegación principal">
+    <a href="#introduccion">
+      <svg width="24" height="24" aria-hidden="true">
+        <use href="svg/icons.svg#iconoMapa"></use>
+      </svg>
+      <span>Introducción</span>
+    </a>
+    <a href="#lugares">
+      <svg width="24" height="24" aria-hidden="true">
+        <use href="svg/icons.svg#iconoRuta"></use>
+      </svg>
+      <span>Lugares</span>
+    </a>
+    <a href="#comparativa">
+      <svg width="24" height="24" aria-hidden="true">
+        <use href="svg/icons.svg#iconoTabla"></use>
+      </svg>
+      <span>Comparativa</span>
+    </a>
+    <a href="#catalogoJson">
+      <svg width="24" height="24" aria-hidden="true">
+        <use href="svg/icons.svg#iconoServicios"></use>
+      </svg>
+      <span>Destinos</span>
+    </a>
+    <a href="#formulario">
+      <svg width="24" height="24" aria-hidden="true">
+        <use href="svg/icons.svg#iconoContacto"></use>
+      </svg>
+      <span>Contacto</span>
+    </a>
+  </nav>
+
+  <!-- main identifica el contenido principal y su id es el destino del enlace de salto. -->
+  <main id="contenidoPrincipal">
     <section id="introduccion">
       <h2>Introducción y Galería</h2>
       <p>
         Esta plantilla aplica Flexbox y medidas intrínsecas sobre una estructura semántica sin usar CSS Grid.
       </p>
 
+      <!-- figure vincula la imagen con su pie; alt ofrece una alternativa textual a lectores de pantalla. -->
       <figure>
-        <!-- DESCARGAR IMAGEN COSTA EN FORMATO WEBP O JPG -->
-        <img src="URL_PUBLICA_COSTA" alt="Costa con acantilados y mar" width="800" height="500">
-        <!-- Elemento figcaption: describe o subtitula el contenido de figure (MDN Web Docs: figcaption). -->
-        <figcaption>Zona costera y miradores naturales.</figcaption>
+        <img
+          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cabo_de_Gata%2C_Andalusia%2C_Spain.jpg/960px-Cabo_de_Gata%2C_Andalusia%2C_Spain.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail"
+          alt="Vista panorámica de la costa de Cabo de Gata" width="800" height="484" decoding="async">
+        <figcaption>
+          Zona costera y miradores naturales.
+          <!-- Se conserva la atribución y licencia indicadas por la fuente de la fotografía. -->
+          Foto de <a href="https://commons.wikimedia.org/wiki/File:Cabo_de_Gata,_Andalusia,_Spain.jpg">Jebulon</a>,
+          CC BY-SA 4.0.
+        </figcaption>
       </figure>
 
       <figure>
-        <!-- DESCARGAR IMAGEN RUTA INTERIOR EN FORMATO WEBP O JPG -->
-        <!-- Atributo loading="lazy": retrasa la carga de imágenes fuera de la pantalla inicial (MDN Web Docs: loading). -->
-        <img src="URL_PUBLICA_RUTA" alt="Sendero entre formaciones rocosas" width="800" height="500" loading="lazy">
-        <figcaption>Rutas de interior y zonas protegidas.</figcaption>
+        <!-- loading="lazy" aplaza la descarga hasta acercarse a pantalla; width y height reservan espacio. -->
+        <img
+          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Desert_of_Tabernas%2C_panoramic_view.jpg/960px-Desert_of_Tabernas%2C_panoramic_view.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail"
+          alt="Paisaje árido del desierto de Tabernas" width="800" height="800" loading="lazy" decoding="async">
+        <figcaption>
+          Rutas de interior y zonas protegidas.
+          Foto de <a href="https://commons.wikimedia.org/wiki/File:Desert_of_Tabernas,_panoramic_view.jpg">Sylwia
+            Toboła</a>,
+          CC BY-SA 4.0.
+        </figcaption>
       </figure>
     </section>
 
@@ -114,71 +132,76 @@
 
     <section id="comparativa">
       <h2>Comparativa de Destinos</h2>
-      <table>
-        <caption>Resumen orientativo de destinos y costes</caption>
-        <thead>
-          <tr>
-            <!-- Atributo scope="col": indica que la cabecera th aplica a toda la columna para accesibilidad en tablas (W3C / MDN Web Docs: th scope). -->
-            <th scope="col">Lugar</th>
-            <th scope="col">Tipo</th>
-            <th scope="col">Duración</th>
-            <th scope="col">Época</th>
-            <th scope="col">Precio</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Cabo de Gata</td>
-            <td>Playa y Naturaleza</td>
-            <td>1 día</td>
-            <td>Primavera y Otoño</td>
-            <td>2000 €</td>
-          </tr>
-          <tr>
-            <td>Tabernas</td>
-            <td>Naturaleza y Cultura</td>
-            <td>1 día</td>
-            <td>Primavera y Otoño</td>
-            <td>1000 €</td>
-          </tr>
-          <tr>
-            <td>Mojácar</td>
-            <td>Costa y Pueblo Blanco</td>
-            <td>1 día</td>
-            <td>Primavera y Otoño</td>
-            <td>3000 €</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <td colspan="4">Total acumulado</td>
-            <td>6000 €</td>
-          </tr>
-        </tfoot>
-      </table>
+      <!-- El contenedor crea una región con nombre y permite enfocar y desplazar la tabla con teclado. -->
+      <div class="contenedorTabla" role="region" aria-label="Comparativa de destinos desplazable" tabindex="0">
+        <table>
+          <!-- caption describe el tema; th y scope relacionan encabezados con columnas o filas. -->
+          <caption>Resumen orientativo de destinos y costes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Lugar</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Duración</th>
+              <th scope="col">Época</th>
+              <th scope="col">Precio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cabo de Gata</td>
+              <td>Playa y Naturaleza</td>
+              <td>1 día</td>
+              <td>Primavera y Otoño</td>
+              <td>2000 €</td>
+            </tr>
+            <tr>
+              <td>Tabernas</td>
+              <td>Naturaleza y Cultura</td>
+              <td>1 día</td>
+              <td>Primavera y Otoño</td>
+              <td>1000 €</td>
+            </tr>
+            <tr>
+              <td>Mojácar</td>
+              <td>Costa y Pueblo Blanco</td>
+              <td>1 día</td>
+              <td>Primavera y Otoño</td>
+              <td>3000 €</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="4">Total acumulado</th>
+              <td>6000 €</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </section>
 
-    <!-- Aquí se inyectan desde js/app.js los 10 elementos cargados de data/datos.json -->
     <section id="catalogoJson">
-      <h2>Catálogo Dinámico de Servicios</h2>
+      <h2>Galería Dinámica de Destinos</h2>
       <p>
-        Los servicios de este bloque se cargan e inyectan desde data/datos.json mediante JavaScript.
+        Los destinos de esta galería se cargan desde data/datos.json mediante JavaScript.
       </p>
-      <!-- Atributo aria-live="polite": anuncia cambios de estado en el lector de pantalla sin interrumpir (MDN Web Docs: aria-live). -->
-      <p id="estadoCatalogo" aria-live="polite">Cargando servicios...</p>
+      <!-- role=status anuncia cambios de estado sin interrumpir la lectura actual. -->
+      <p id="estadoCatalogo" role="status" aria-live="polite" aria-atomic="true">Cargando destinos...</p>
+      <!-- app.js inserta aquí las tarjetas del catálogo de forma dinámica. -->
       <div id="contenedorServicios"></div>
     </section>
 
     <section id="formulario">
       <h2>Formulario de Consulta</h2>
       <form id="formularioConsulta">
+        <!-- Cada fieldset agrupa controles relacionados; legend proporciona el título del grupo. -->
         <fieldset>
           <legend>Datos de contacto</legend>
+          <!-- for e id asocian cada etiqueta a su control; required y type=email activan validación nativa. -->
           <label for="campoNombre">Nombre</label>
-          <input id="campoNombre" name="nombre" type="text" required>
+          <input id="campoNombre" name="nombre" type="text" autocomplete="name" required>
 
           <label for="campoCorreo">Correo electrónico</label>
-          <input id="campoCorreo" name="correo" type="email" required>
+          <input id="campoCorreo" name="correo" type="email" autocomplete="email" required>
         </fieldset>
 
         <fieldset>
@@ -190,36 +213,45 @@
             <option value="mojacar">Mojácar</option>
           </select>
 
-          <p>Actividad principal</p>
-          <label>
-            <input type="radio" name="actividad" value="playa">
-            <span>Playa</span>
-          </label>
-          <label>
-            <input type="radio" name="actividad" value="senderismo" checked>
-            <span>Senderismo</span>
-          </label>
-          <label>
-            <input type="radio" name="actividad" value="cultura">
-            <span>Cultura</span>
-          </label>
+          <fieldset>
+            <legend>Actividad principal</legend>
+            <!-- Los radios comparten name para permitir una sola selección en este grupo. -->
+            <label class="opcionFormulario">
+              <input type="radio" name="actividad" value="playa">
+              <span>Playa</span>
+            </label>
+            <label class="opcionFormulario">
+              <input type="radio" name="actividad" value="senderismo" checked>
+              <span>Senderismo</span>
+            </label>
+            <label class="opcionFormulario">
+              <input type="radio" name="actividad" value="cultura">
+              <span>Cultura</span>
+            </label>
+          </fieldset>
 
-          <p>Intereses adicionales</p>
-          <label>
-            <input type="checkbox" name="intereses" value="fotografia">
-            <span>Fotografía</span>
-          </label>
-          <label>
-            <input type="checkbox" name="intereses" value="gastronomia" checked>
-            <span>Gastronomía</span>
-          </label>
+          <fieldset>
+            <legend>Intereses adicionales</legend>
+            <!-- Los checkbox permiten marcar varias opciones; cada label incluye su control. -->
+            <label class="opcionFormulario">
+              <input type="checkbox" name="intereses" value="fotografia">
+              <span>Fotografía</span>
+            </label>
+            <label class="opcionFormulario">
+              <input type="checkbox" name="intereses" value="gastronomia" checked>
+              <span>Gastronomía</span>
+            </label>
+          </fieldset>
         </fieldset>
 
         <fieldset>
           <legend>Acciones</legend>
-          <button type="submit">Enviar consulta</button>
+          <button type="submit">Enviar (demostración)</button>
           <button type="reset">Limpiar</button>
         </fieldset>
+        <!-- formulario.js cancela el envío; esta región comunica el resultado accesiblemente. -->
+        <p id="estadoFormulario" class="mensajeTemporal" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p>Formulario de muestra: los datos no se envían ni guardan.</p>
       </form>
     </section>
   </main>
@@ -229,8 +261,9 @@
     <a href="#inicio">Volver arriba</a>
   </footer>
 
-  <!-- Script al final del body para que el DOM exista antes de manipularlo (MDN Web Docs: script). -->
+  <!-- Los scripts al final del body encuentran el HTML ya creado sin esperar a DOMContentLoaded. -->
   <script src="js/app.js"></script>
+  <script src="js/formulario.js"></script>
 </body>
 
 </html>
