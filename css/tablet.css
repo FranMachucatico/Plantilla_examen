@@ -4,8 +4,43 @@
   justify-content: space-between;
 }
 
+.navegacionPrincipal a {
+  flex: 1 1 auto;
+}
+
+#introduccion {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+#introduccion h2,
+#introduccion > p {
+  flex-basis: 100%;
+}
+
+#introduccion > figure {
+  flex: 1 1 100%;
+}
+
+#lugares {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+#lugares h2 {
+  flex-basis: 100%;
+}
+
+#lugares article {
+  flex: 1 1 45%;
+}
+
+#servicios > article {
+  flex-basis: 45%;
+  max-width: none;
+}
+
 footer {
   flex-direction: row;
   justify-content: space-between;
-  align-items: center;
 }

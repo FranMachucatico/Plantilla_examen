@@ -1,3 +1,9 @@
-#contenedorServicios>article {
-  flex-basis: 16rem;
+main {
+  gap: 24px;
+  padding: 32px 0;
+}
+
+#servicios > article {
+  flex-basis: 30%;
+  max-width: none;
 }

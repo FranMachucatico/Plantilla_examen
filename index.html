@@ -2,111 +2,86 @@
 <html lang="es">
 
 <head>
-  <!-- UTF-8 admite caracteres del español; viewport adapta el ancho al dispositivo móvil. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Plantilla web para examen de ASIR con Flexbox, diseño intrínseco y carga de datos JSON.">
-  <title>Plantilla ASIR — Flexbox</title>
-  <!-- La hoja móvil define la base; las otras solo se cargan desde sus anchos mínimos. -->
+  <meta name="description" content="Guía responsive de destinos de Almería con tabla, formulario y galería.">
+  <title>Descubre Almería | Plantilla ASIR</title>
+  <!-- Font Awesome proporciona los iconos usados en la navegación. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  <!-- La hoja móvil define los estilos base; tablet y escritorio amplían el diseño. -->
   <link rel="stylesheet" href="css/movil.css">
-  <link rel="stylesheet" href="css/tablet.css" media="(min-width: 48rem)">
-  <link rel="stylesheet" href="css/desktop.css" media="(min-width: 64rem)">
+  <link rel="stylesheet" href="css/tablet.css" media="(min-width: 768px)">
+  <link rel="stylesheet" href="css/desktop.css" media="(min-width: 1200px)">
 </head>
 
 <body>
-  <!-- Primer enlace de la página: permite saltar la navegación usando teclado o lector de pantalla. -->
-  <a class="enlaceSalto" href="#contenidoPrincipal">Saltar al contenido principal</a>
-
   <header id="inicio">
-    <a href="#inicio">
-      <!-- El símbolo se reutiliza desde el sprite SVG; el texto visible da nombre al enlace. -->
-      <svg width="24" height="24" aria-hidden="true">
-        <use href="svg/icons.svg#iconoBrujula"></use>
-      </svg>
-      <span>Plantilla ASIR</span>
+    <a class="marca" href="#inicio">
+      <i class="fa-solid fa-compass" aria-hidden="true"></i>
+      <span>Descubre Almería</span>
     </a>
-
-    <h1>Guía y Catálogo con Flexbox</h1>
+    <h1>Destinos de Almería</h1>
   </header>
 
-  <!-- El nombre accesible distingue esta navegación de otros posibles menús. -->
   <nav class="navegacionPrincipal" aria-label="Navegación principal">
     <a href="#introduccion">
-      <svg width="24" height="24" aria-hidden="true">
-        <use href="svg/icons.svg#iconoMapa"></use>
-      </svg>
+      <i class="fa-solid fa-map" aria-hidden="true"></i>
       <span>Introducción</span>
     </a>
     <a href="#lugares">
-      <svg width="24" height="24" aria-hidden="true">
-        <use href="svg/icons.svg#iconoRuta"></use>
-      </svg>
+      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
       <span>Lugares</span>
     </a>
     <a href="#comparativa">
-      <svg width="24" height="24" aria-hidden="true">
-        <use href="svg/icons.svg#iconoTabla"></use>
-      </svg>
+      <i class="fa-solid fa-table" aria-hidden="true"></i>
       <span>Comparativa</span>
     </a>
-    <a href="#catalogoJson">
-      <svg width="24" height="24" aria-hidden="true">
-        <use href="svg/icons.svg#iconoServicios"></use>
-      </svg>
+    <a href="#destinos">
+      <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
       <span>Destinos</span>
     </a>
     <a href="#formulario">
-      <svg width="24" height="24" aria-hidden="true">
-        <use href="svg/icons.svg#iconoContacto"></use>
-      </svg>
+      <i class="fa-solid fa-address-book" aria-hidden="true"></i>
       <span>Contacto</span>
     </a>
   </nav>
 
-  <!-- main identifica el contenido principal y su id es el destino del enlace de salto. -->
   <main id="contenidoPrincipal">
     <section id="introduccion">
-      <h2>Introducción y Galería</h2>
+      <h2>Introducción y galería</h2>
       <p>
-        Esta plantilla aplica Flexbox y medidas intrínsecas sobre una estructura semántica sin usar CSS Grid.
+        Esta guía reúne información sobre los paisajes y destinos destacados de Almería.
       </p>
 
-      <!-- figure vincula la imagen con su pie; alt ofrece una alternativa textual a lectores de pantalla. -->
       <figure>
         <img
           src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cabo_de_Gata%2C_Andalusia%2C_Spain.jpg/960px-Cabo_de_Gata%2C_Andalusia%2C_Spain.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail"
           alt="Vista panorámica de la costa de Cabo de Gata" width="800" height="484" decoding="async">
         <figcaption>
           Zona costera y miradores naturales.
-          <!-- Se conserva la atribución y licencia indicadas por la fuente de la fotografía. -->
           Foto de <a href="https://commons.wikimedia.org/wiki/File:Cabo_de_Gata,_Andalusia,_Spain.jpg">Jebulon</a>,
           CC BY-SA 4.0.
         </figcaption>
       </figure>
 
       <figure>
-        <!-- loading="lazy" aplaza la descarga hasta acercarse a pantalla; width y height reservan espacio. -->
         <img
           src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Desert_of_Tabernas%2C_panoramic_view.jpg/960px-Desert_of_Tabernas%2C_panoramic_view.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail"
           alt="Paisaje árido del desierto de Tabernas" width="800" height="800" loading="lazy" decoding="async">
         <figcaption>
           Rutas de interior y zonas protegidas.
           Foto de <a href="https://commons.wikimedia.org/wiki/File:Desert_of_Tabernas,_panoramic_view.jpg">Sylwia
-            Toboła</a>,
-          CC BY-SA 4.0.
+            Toboła</a>, CC BY-SA 4.0.
         </figcaption>
       </figure>
     </section>
 
     <section id="lugares">
-      <h2>Lugares Recomendados</h2>
+      <h2>Lugares recomendados</h2>
 
       <article>
         <h3>Parque Natural de Cabo de Gata</h3>
-        <p>
-          Espacio protegido de origen volcánico con calas, miradores y rutas junto al litoral.
-        </p>
+        <p>Espacio protegido de origen volcánico con calas, miradores y rutas junto al litoral.</p>
         <h4>Qué podemos hacer</h4>
         <ul>
           <li>Visitar calas y miradores señalizados.</li>
@@ -117,9 +92,7 @@
 
       <article>
         <h3>Desierto de Tabernas</h3>
-        <p>
-          Entorno singular de ramblas y formaciones erosivas con rutas adaptadas por temporada.
-        </p>
+        <p>Entorno singular de ramblas y formaciones erosivas con rutas adaptadas por temporada.</p>
         <h4>Orden recomendado para la visita</h4>
         <ol>
           <li>Consultar la previsión meteorológica.</li>
@@ -131,11 +104,9 @@
     </section>
 
     <section id="comparativa">
-      <h2>Comparativa de Destinos</h2>
-      <!-- El contenedor crea una región con nombre y permite enfocar y desplazar la tabla con teclado. -->
+      <h2>Comparativa de destinos</h2>
       <div class="contenedorTabla" role="region" aria-label="Comparativa de destinos desplazable" tabindex="0">
         <table>
-          <!-- caption describe el tema; th y scope relacionan encabezados con columnas o filas. -->
           <caption>Resumen orientativo de destinos y costes</caption>
           <thead>
             <tr>
@@ -149,23 +120,23 @@
           <tbody>
             <tr>
               <td>Cabo de Gata</td>
-              <td>Playa y Naturaleza</td>
+              <td>Playa y naturaleza</td>
               <td>1 día</td>
-              <td>Primavera y Otoño</td>
+              <td>Primavera y otoño</td>
               <td>2000 €</td>
             </tr>
             <tr>
               <td>Tabernas</td>
-              <td>Naturaleza y Cultura</td>
+              <td>Naturaleza y cultura</td>
               <td>1 día</td>
-              <td>Primavera y Otoño</td>
+              <td>Primavera y otoño</td>
               <td>1000 €</td>
             </tr>
             <tr>
               <td>Mojácar</td>
-              <td>Costa y Pueblo Blanco</td>
+              <td>Costa y pueblo blanco</td>
               <td>1 día</td>
-              <td>Primavera y Otoño</td>
+              <td>Primavera y otoño</td>
               <td>3000 €</td>
             </tr>
           </tbody>
@@ -179,29 +150,23 @@
       </div>
     </section>
 
-    <section id="catalogoJson">
-      <h2>Galería Dinámica de Destinos</h2>
-      <p>
-        Los destinos de esta galería se cargan desde data/datos.json mediante JavaScript.
-      </p>
-      <!-- role=status anuncia cambios de estado sin interrumpir la lectura actual. -->
-      <p id="estadoCatalogo" role="status" aria-live="polite" aria-atomic="true">Cargando destinos...</p>
-      <!-- app.js inserta aquí las tarjetas del catálogo de forma dinámica. -->
-      <div id="contenedorServicios"></div>
+    <section id="destinos">
+      <h2>Galería dinámica de destinos</h2>
+      <p>Los destinos se cargan desde data/servicios.json mediante JavaScript.</p>
+      <!-- destinos.js genera aquí las tarjetas con los datos de data/servicios.json. -->
+      <div id="servicios"></div>
     </section>
 
     <section id="formulario">
-      <h2>Formulario de Consulta</h2>
-      <form id="formularioConsulta">
-        <!-- Cada fieldset agrupa controles relacionados; legend proporciona el título del grupo. -->
+      <h2>Formulario de consulta</h2>
+      <form action="#" method="get">
         <fieldset>
           <legend>Datos de contacto</legend>
-          <!-- for e id asocian cada etiqueta a su control; required y type=email activan validación nativa. -->
           <label for="campoNombre">Nombre</label>
-          <input id="campoNombre" name="nombre" type="text" autocomplete="name" required>
+          <input id="campoNombre" name="nombre" type="text" autocomplete="name" maxlength="50" required>
 
           <label for="campoCorreo">Correo electrónico</label>
-          <input id="campoCorreo" name="correo" type="email" autocomplete="email" required>
+          <input id="campoCorreo" name="correo" type="email" autocomplete="email" maxlength="254" required>
         </fieldset>
 
         <fieldset>
@@ -215,7 +180,6 @@
 
           <fieldset>
             <legend>Actividad principal</legend>
-            <!-- Los radios comparten name para permitir una sola selección en este grupo. -->
             <label class="opcionFormulario">
               <input type="radio" name="actividad" value="playa">
               <span>Playa</span>
@@ -232,7 +196,6 @@
 
           <fieldset>
             <legend>Intereses adicionales</legend>
-            <!-- Los checkbox permiten marcar varias opciones; cada label incluye su control. -->
             <label class="opcionFormulario">
               <input type="checkbox" name="intereses" value="fotografia">
               <span>Fotografía</span>
@@ -246,24 +209,20 @@
 
         <fieldset>
           <legend>Acciones</legend>
-          <button type="submit">Enviar (demostración)</button>
+          <button type="submit">Enviar</button>
           <button type="reset">Limpiar</button>
         </fieldset>
-        <!-- formulario.js cancela el envío; esta región comunica el resultado accesiblemente. -->
-        <p id="estadoFormulario" class="mensajeTemporal" role="status" aria-live="polite" aria-atomic="true"></p>
-        <p>Formulario de muestra: los datos no se envían ni guardan.</p>
+        <p>Formulario de demostración: los datos no se almacenan.</p>
       </form>
     </section>
   </main>
 
   <footer>
-    <p>Plantilla base ASIR — Maquetación con Flexbox.</p>
+    <p>Plantilla base ASIR — maquetación con Flexbox.</p>
     <a href="#inicio">Volver arriba</a>
   </footer>
 
-  <!-- Los scripts al final del body encuentran el HTML ya creado sin esperar a DOMContentLoaded. -->
-  <script src="js/app.js"></script>
-  <script src="js/formulario.js"></script>
+  <script src="js/destinos.js"></script>
 </body>
 
 </html>
